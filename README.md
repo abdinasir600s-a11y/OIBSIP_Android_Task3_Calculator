@@ -186,8 +186,8 @@ From the project root, run:
 
 ## 9. Author
 
-**Abdinasir Osman Warsame**
-Android Application Development Intern
+**Abdinasir Osman Warsame**  
+Android Application Development Intern  
 Oasis Infobyte
 
 ---
