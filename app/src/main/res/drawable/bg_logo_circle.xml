@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outermost soft purple/indigo glow -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#1A818CF8" />
+        </shape>
+    </item>
+    <!-- Middle soft blue/purple glow -->
+    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
+        <shape android:shape="oval">
+            <solid android:color="#2660A5FA" />
+        </shape>
+    </item>
+    <!-- Inner solid white container with soft border -->
+    <item android:left="4dp" android:top="4dp" android:right="4dp" android:bottom="4dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/card_white" />
+            <stroke android:width="1dp" android:color="#E0E7FF" />
+        </shape>
+    </item>
+</layer-list>

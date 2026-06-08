@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core brand colors -->
+    <color name="primary_blue">#1E88E5</color>
+    <color name="deep_navy">#0D1F35</color>
+    <color name="medium_navy">#1A3350</color>
+    <color name="accent_purple">#5B21B6</color>
+    <color name="accent_orange">#F97316</color>
+
+    <!-- UI surface colors -->
+    <color name="light_background">#F0F3FA</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="btn_number_bg">#EDF0F7</color>
+
+    <!-- Text colors -->
+    <color name="text_dark">#10202A</color>
+    <color name="text_gray">#6B7280</color>
+    <color name="text_on_dark">#FFFFFF</color>
+    <color name="text_expression">#A8B5C8</color>
+
+    <!-- Functional colors -->
+    <color name="error_red">#C0392B</color>
+    <color name="success_green">#2E7D32</color>
+
+    <!-- Theme aliases -->
+    <color name="colorPrimary">@color/primary_blue</color>
+    <color name="colorPrimaryVariant">@color/deep_navy</color>
+    <color name="colorOnPrimary">@color/card_white</color>
+</resources>

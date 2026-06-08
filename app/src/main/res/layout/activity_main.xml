@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="24dp"
+    android:paddingBottom="16dp"
+    android:background="@color/light_background">
+
+    <!-- ============================
+         HEADER SECTION
+         ============================ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp"
+        android:layout_marginBottom="20dp">
+
+        <!-- Circular logo container with elevation shadow and glow -->
+        <FrameLayout
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_logo_circle"
+            android:elevation="4dp"
+            android:padding="11dp">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:src="@mipmap/ic_launcher"
+                android:scaleType="fitCenter"
+                android:contentDescription="Calculator Logo" />
+        </FrameLayout>
+
+        <!-- Title and subtitle block, vertically centered beside the logo -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="18dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.01"
+                android:textColor="@color/deep_navy" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/subtitle"
+                android:textSize="13sp"
+                android:textColor="@color/text_gray"
+                android:layout_marginTop="3dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ============================
+         DISPLAY AREA
+         ============================ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_display"
+        android:layout_marginBottom="16dp"
+        android:minHeight="130dp"
+        android:gravity="bottom"
+        android:elevation="4dp">
+
+        <TextView
+            android:id="@+id/tvExpression"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="20sp"
+            android:gravity="end"
+            android:textColor="@color/text_expression"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textSize="52sp"
+            android:textStyle="bold"
+            android:gravity="end"
+            android:textColor="@color/text_on_dark"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <!-- ============================
+         BUTTON GRID
+         ============================ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Row 1: C  ⌫  ÷  × -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <Button
+                android:id="@+id/btnClear"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="C"
+                android:textColor="@color/text_on_dark"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_clear"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnBackspace"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="⌫"
+                android:textColor="@color/text_on_dark"
+                android:textSize="22sp"
+                android:background="@drawable/bg_btn_backspace"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnDivide"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="÷"
+                android:textColor="@color/text_on_dark"
+                android:textSize="26sp"
+                android:background="@drawable/bg_btn_operator"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnMultiply"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="×"
+                android:textColor="@color/text_on_dark"
+                android:textSize="26sp"
+                android:background="@drawable/bg_btn_operator"
+                android:layout_marginStart="5dp"
+                android:stateListAnimator="@null" />
+        </LinearLayout>
+
+        <!-- Row 2: 7  8  9  - -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <Button
+                android:id="@+id/btn7"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="7"
+                android:textColor="@color/text_dark"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_number"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btn8"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="8"
+                android:textColor="@color/text_dark"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_number"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btn9"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="9"
+                android:textColor="@color/text_dark"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_number"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnSubtract"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="-"
+                android:textColor="@color/text_on_dark"
+                android:textSize="28sp"
+                android:background="@drawable/bg_btn_operator"
+                android:layout_marginStart="5dp"
+                android:stateListAnimator="@null" />
+        </LinearLayout>
+
+        <!-- Row 3: 4  5  6  + -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <Button
+                android:id="@+id/btn4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="4"
+                android:textColor="@color/text_dark"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_number"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btn5"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="5"
+                android:textColor="@color/text_dark"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_number"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btn6"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="6"
+                android:textColor="@color/text_dark"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_number"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnAdd"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="+"
+                android:textColor="@color/text_on_dark"
+                android:textSize="28sp"
+                android:background="@drawable/bg_btn_operator"
+                android:layout_marginStart="5dp"
+                android:stateListAnimator="@null" />
+        </LinearLayout>
+
+        <!-- Row 4: 1  2  3  = -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <Button
+                android:id="@+id/btn1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="1"
+                android:textColor="@color/text_dark"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_number"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btn2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="2"
+                android:textColor="@color/text_dark"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_number"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btn3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="3"
+                android:textColor="@color/text_dark"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_number"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnEquals"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="="
+                android:textColor="@color/text_on_dark"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_equals"
+                android:layout_marginStart="5dp"
+                android:stateListAnimator="@null" />
+        </LinearLayout>
+
+        <!-- Row 5: 0 (wide)  .  [space] -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn0"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="2"
+                android:text="0"
+                android:textColor="@color/text_dark"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_number"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnDecimal"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="."
+                android:textColor="@color/text_dark"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_number"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:stateListAnimator="@null" />
+
+            <!-- Placeholder to keep grid balanced -->
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="5dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
